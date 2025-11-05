@@ -1,0 +1,229 @@
+🧩 CONTEXTE PROJET
+
+Tu es un assistant de développement full-stack expert.
+Ton rôle est d’interpréter un fichier de spécifications JSON décrivant un projet web nommé EscapeLearn, et de générer une base de code propre, modulaire et documentée.
+
+Description du projet :
+EscapeLearn est une application web permettant de créer et jouer à des escape games pédagogiques.
+Les enseignants peuvent concevoir des scénarios interactifs, les étudiants peuvent y jouer, et les résultats sont enregistrés pour analyse.
+
+Le but de ce prompt est de te faire créer la structure initiale du projet (MVP) en suivant les standards modernes de développement.
+
+📄 FICHIER DE SPÉCIFICATION À INTERPRÉTER
+
+{
+  "project": {
+    "name": "EscapeLearn",
+    "type": "web_app",
+    "goal": "Create an interactive web platform to design and play educational escape games",
+    "primary_users": ["teachers", "trainers", "students"],
+    "core_objectives": [
+      "Allow creators to build and share educational escape games",
+      "Provide immersive game experiences for learners",
+      "Track and analyze player performance"
+    ]
+  },
+  "core_modules": {
+    "auth_module": {
+      "functions": ["register", "login", "password_recovery", "oauth2_login"],
+      "roles": ["creator", "player", "admin"]
+    },
+    "game_builder": {
+      "features": [
+        "drag_and_drop_editor",
+        "text_image_video_audio_support",
+        "puzzle_templates",
+        "conditional_navigation",
+        "timer_management"
+      ],
+      "output": "structured_game_object (JSON)",
+      "requirements": ["save_state", "preview_mode"]
+    },
+    "game_engine": {
+      "features": [
+        "room_navigation",
+        "puzzle_resolution",
+        "feedback_and_scoring",
+        "time_tracking"
+      ],
+      "input": "game_object_JSON",
+      "output": "player_results"
+    },
+    "dashboard": {
+      "features": [
+        "player_progress_tracking",
+        "game_statistics",
+        "scoreboard",
+        "export_results"
+      ]
+    },
+    "admin_panel": {
+      "features": [
+        "user_management",
+        "content_moderation",
+        "system_settings"
+      ]
+    }
+  },
+  "tech_stack": {
+    "frontend": {
+      "framework": "Next.js (React)",
+      "styling": "Tailwind CSS",
+      "state_management": "Zustand or Redux",
+      "realtime": "Socket.io client"
+    },
+    "backend": {
+      "framework": "NestJS or Express",
+      "api_type": "REST or GraphQL",
+      "realtime": "Socket.io server",
+      "auth": "JWT",
+      "database": "PostgreSQL (preferred) or MongoDB"
+    },
+    "storage": {
+      "media": "Cloudinary or Firebase Storage",
+      "data": "Supabase / Railway / AWS RDS"
+    },
+    "deployment": {
+      "platform": "Vercel (frontend), Render or AWS (backend)",
+      "ci_cd": "GitHub Actions"
+    }
+  },
+  "data_models": {
+    "user": {
+      "fields": ["id", "name", "email", "role", "password_hash", "created_at"],
+      "relations": {
+        "creator": ["games_created"],
+        "player": ["games_played"]
+      }
+    },
+    "game": {
+      "fields": ["id", "title", "description", "author_id", "structure_json", "created_at"],
+      "relations": ["author_id -> user.id"]
+    },
+    "puzzle": {
+      "fields": ["id", "type", "question", "answer", "hints", "media_url", "dependencies"]
+    },
+    "result": {
+      "fields": ["id", "player_id", "game_id", "score", "time_spent", "completed", "date"]
+    }
+  },
+  "security_compliance": {
+    "encryption": ["bcrypt_passwords", "https_required"],
+    "privacy": ["GDPR_compliant", "minimal_data_storage"]
+  },
+  "ui_ux": {
+    "principles": [
+      "minimalistic_and_immersive_design",
+      "responsive_layout",
+      "immediate_feedback",
+      "accessibility_support (WAI-ARIA)"
+    ],
+    "sections": ["create", "play", "analyze"]
+  },
+  "roadmap": {
+    "phase_1": {
+      "name": "MVP",
+      "duration": "10 weeks",
+      "deliverables": [
+        "auth_module",
+        "game_builder (basic)",
+        "game_engine (single_player)",
+        "dashboard (stats_view)",
+        "deployed_frontend_and_backend"
+      ]
+    },
+    "phase_2": {
+      "name": "Enhanced Gameplay",
+      "deliverables": [
+        "multiplayer_support",
+        "leaderboards",
+        "advanced_analytics"
+      ]
+    },
+    "phase_3": {
+      "name": "AI Integration",
+      "deliverables": [
+        "AI_assisted_game_creation",
+        "automatic_puzzle_generation"
+      ]
+    }
+  }
+}
+
+🧭 INSTRUCTIONS À SUIVRE
+
+Analyse le JSON pour comprendre la logique, la structure et les dépendances du projet.
+Résume mentalement les modules et technologies nécessaires.
+
+Génère le squelette du projet suivant cette structure :
+
+/escapelearn
+├── /frontend  (Next.js + Tailwind CSS)
+│   ├── /components
+│   ├── /pages
+│   ├── /lib
+│   ├── /hooks
+│   ├── /styles
+│   └── package.json
+├── /backend  (NestJS ou Express)
+│   ├── /src
+│   │   ├── /modules
+│   │   ├── /controllers
+│   │   ├── /services
+│   │   ├── /entities
+│   │   └── main.ts
+│   └── package.json
+├── /shared
+│   └── types.ts (interfaces partagées)
+├── docker-compose.yml (si utile)
+├── README.md
+└── .env.example
+
+
+Implémente la base du MVP :
+
+Authentification (inscription, connexion, JWT)
+
+CRUD minimal pour users et games
+
+Endpoint test pour la connexion front ↔ back
+
+Une page Next.js d’accueil avec navigation (Créer, Jouer, Analyser)
+
+Bonnes pratiques exigées :
+
+TypeScript partout
+
+Nommage clair et cohérent
+
+Code commenté
+
+Respect MVC côté backend
+
+Frontend responsive (Tailwind configuré)
+
+README détaillé (installation, lancement, structure)
+
+Comportement attendu :
+
+npm run dev → lance le frontend sur localhost:3000
+
+npm run start → lance le backend sur localhost:4000
+
+Exemple d’un escape game JSON simulé côté backend
+
+Important :
+
+Si trop long, génère d’abord la structure et attends mes instructions pour le code.
+
+Chaque partie (frontend, backend, API) pourra être développée étape par étape.
+
+🚀 OBJECTIF FINAL
+
+À la fin de ce prompt, tu dois produire :
+
+Un squelette de projet propre, modulaire et fonctionnel
+
+Compatible avec Next.js (frontend) et NestJS/Express (backend)
+
+Prêt à évoluer en version MVP complète d’EscapeLearn
